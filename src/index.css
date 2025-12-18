@@ -1,0 +1,950 @@
+/* ==============================================
+=== 1. CSS VARIABLES (THEME DEFINITIONS) ===
+==============================================
+*/
+
+/* Light Mode (Default) */
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Roboto, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-darker: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --color-button-neutral: #ffffff;
+  --color-button-neutral-hover: #f8fafc;
+  --color-danger-bg: #fef2f2;
+  --color-danger-text: #dc2626;
+  --color-danger-border: #fecaca;
+  --color-success: #10b981;
+  --color-success-bg: #ecfdf5;
+
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Auto Dark Mode (respects user's OS preference) */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --color-text: #f1f5f9;
+    --color-text-muted: #94a3b8;
+    --color-background: #0f172a;
+    --color-surface: #1e293b;
+    --color-surface-darker: #0f172a;
+    --color-border: #334155;
+    --color-primary: #818cf8;
+    --color-primary-hover: #a5b4fc;
+    --color-primary-gradient: linear-gradient(135deg, #818cf8 0%, #a78bfa 100%);
+    --color-button-neutral: #334155;
+    --color-button-neutral-hover: #475569;
+    --color-danger-bg: #7f1d1d;
+    --color-danger-text: #fca5a5;
+    --color-danger-border: #f87171;
+  }
+}
+
+/* Force Dark Mode (for manual toggle) */
+html.dark :root {
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-background: #0f172a;
+  --color-surface: #1e293b;
+  --color-surface-darker: #0f172a;
+  --color-border: #334155;
+  --color-primary: #818cf8;
+  --color-primary-hover: #a5b4fc;
+  --color-primary-gradient: linear-gradient(135deg, #818cf8 0%, #a78bfa 100%);
+  --color-button-neutral: #334155;
+  --color-button-neutral-hover: #475569;
+  --color-danger-bg: #7f1d1d;
+  --color-danger-text: #fca5a5;
+  --color-danger-border: #f87171;
+}
+
+/* Force Light Mode (for manual toggle) */
+html.light :root {
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-darker: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-danger-bg: #fef2f2;
+  --color-danger-text: #dc2626;
+  --color-danger-border: #fecaca;
+}
+
+
+/* ==============================================
+=== 2. GLOBAL STYLES & ANIMATIONS (UNCHANGED) ===
+==============================================
+*/
+
+html {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--color-text);
+  background: var(--color-surface);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+strong {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+
+/* ==============================================
+=== 3. COMPONENT STYLES (BUTTON FOCUS) ===
+==============================================
+*/
+
+/* --- Main Container (Login & App) --- */
+.app-container,
+.login-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 3rem 3.5rem;
+  background-color: var(--color-surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-align: center;
+  animation: fadeIn 0.6s ease-out;
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+/* Exception for home page - full width */
+.home-page-wrapper .app-container {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  backdrop-filter: none;
+}
+
+.app-container::before,
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-primary-gradient);
+  border-radius: 20px 20px 0 0;
+}
+
+.home-page-wrapper .app-container::before {
+  display: none;
+}
+
+/* FIX: Allow report page to stretch wide */
+.app-container:has(.report-container) {
+  max-width: 90%; 
+  padding: 1.5rem;
+}
+
+h2 {
+  font-size: 2.25em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+  background: var(--color-primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+}
+
+/* Force all labels and inputs inside the login/register form to stack vertically */
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Vertical spacing between sections/fields */
+}
+
+/* Ensure individual fields and labels take up their own line */
+.login-container label {
+    margin-bottom: 5px;
+    margin-top: 5px;
+    display: block; 
+    text-align: left; 
+}
+
+/* Grouping container for form fields */
+.register-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Make sure the subject select area stacks correctly */
+.subject-register-select {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Style for the multi-select dropdown */
+.subject-register-select select {
+    box-sizing: border-box; 
+    min-height: 100px;
+    width: 100%;
+    padding: 0.7em 0.5em;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: 1em;
+}
+
+/* General Button Styling (The Core) --- */
+button {
+  border-radius: 10px;
+  border: 1px solid transparent;
+  padding: 0.75em 1.5em;
+  font-size: 0.95em;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: var(--color-button-neutral);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  margin: 0.25rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+}
+
+button:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Primary Button (Submit/Mark Attendance) */
+button[type="submit"],
+.subject-item .button-group button:first-child { 
+  background: var(--color-primary-gradient);
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+.subject-item .button-group button:first-child:hover {
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Secondary Button (Attendance Report / Edit Log) */
+button.secondary,
+.subject-item .button-group button:last-child {
+  background-color: #f0f4ff;
+  border: 2px solid var(--color-primary);
+  color: #1f2937;
+  box-shadow: none;
+  font-weight: 600;
+}
+button.secondary:hover,
+.subject-item .button-group button:last-child:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Logout Button */
+button.logout-button {
+  background-color: transparent;
+  border: 1px solid #ff5252;
+  color: #ff5252;
+  box-shadow: none;
+}
+button.logout-button:hover {
+  background-color: #ff5252;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* --- Dashboard & Subject List (Final Layout) --- */
+.subject-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem !important;
+  list-style: none;
+  padding: 0;
+}
+
+.subject-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-surface);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+}
+.subject-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+/* NEW FIX: Force subject list header and list items to left-align inside the centered dashboard */
+.dashboard-container h3,
+.dashboard-container .subject-list {
+    text-align: left;
+}
+
+
+/* --- Table Styles (Final Structural Fixes) --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  table-layout: fixed;
+  background: var(--color-surface);
+}
+
+th, td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+/* Header/Table Layout Fixes */
+thead th {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+  line-height: 1.1;
+  padding: 0.875rem 0.5rem;
+  word-wrap: break-word;
+  border-bottom: 2px solid var(--color-border);
+}
+
+/* Fix Mark Attendance Table (4 columns) Alignment */
+.attendance-form table th:nth-child(1), .attendance-form table td:nth-child(1) { /* USN */
+    width: 15%;
+    text-align: left;
+    padding-left: 1rem;
+}
+.attendance-form table th:nth-child(2), .attendance-form table td:nth-child(2) { /* Student Name */
+    width: 25%;
+    text-align: left;
+}
+.attendance-form table th:nth-child(3), .attendance-form table td:nth-child(3) { /* Status Dropdown */
+    width: 20%;
+    text-align: center;
+}
+.attendance-form table th:nth-child(4), .attendance-form table td:nth-child(4) { /* Remarks Input */
+    width: 40%;
+    text-align: left;
+    padding-right: 1rem;
+}
+
+/* Report/Edit Log Table (8 columns) Sizing */
+.report-container table th:nth-child(1), .report-container table td:nth-child(1) { /* Student Name */
+  width: 18%; 
+  text-align: left;
+  padding-left: 1rem;
+}
+.report-container table th:nth-child(2), .report-container table td:nth-child(2) { /* USN */
+  width: 10%; 
+  text-align: left;
+}
+.report-container table th:nth-child(7), tbody td:nth-child(7) { /* Remarks */
+  width: 18%; 
+  text-align: left;
+}
+.report-container table th:last-child, tbody td:last-child { /* Action */
+  width: 105px;
+  text-align: right;
+  padding-right: 0.5rem;
+}
+
+/* Center Numerical Data (Report Table) */
+tbody td:nth-child(3), tbody td:nth-child(4), tbody td:nth-child(5), tbody td:nth-child(6) {
+  text-align: center;
+}
+
+/* Defaulter Row Highlighting (Attendance < 85%) */
+tr.defaulter,
+tr.defaulter-row {
+   background-color: rgba(239, 68, 68, 0.08) !important; /* Re-type this line */
+    border-left: 4px solid #ef4444;
+}
+
+tr.defaulter:hover,
+tr.defaulter-row:hover {
+  background-color: rgba(239, 68, 68, 0.12) !important;
+}
+
+tr.defaulter td,
+tr.defaulter-row td {
+  color: inherit;
+  font-weight: 500;
+}
+
+/* Highlight attendance percentage cell for defaulters */
+tr.defaulter td:nth-child(6),
+tr.defaulter-row td:nth-child(5) {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+/* --- Form Input Styling --- */
+
+/* Base Input/Select Styles (Light Mode Base) */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.875rem 1.125rem;
+  margin: 0.75rem 0;
+  border: 2px solid var(--color-border);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+/* Ensure focus uses primary color */
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  background-color: #fefeff;
+}
+
+/* Ensure individual fields and labels take up their own line */
+.login-container label {
+    margin-bottom: 5px;
+    margin-top: 5px;
+    display: block; 
+    text-align: left; 
+}
+
+/* Grouping container for form fields */
+.register-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Style for the multi-select dropdown container */
+.subject-register-select {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Select tag styling (including the dropdown arrow) */
+select {
+  /* Hides the default OS dropdown arrow */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  /* Adds a custom SVG arrow for visual consistency */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236366f1' d='M1 1l5 5 5-5' stroke='%236366f1' stroke-width='1' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+/* Style for multi-select box (Subjects Taught) */
+select[multiple] {
+  min-height: 120px;
+  padding: 0.5rem;
+  background-image: none; /* Remove arrow for multi-select box */
+}
+
+/* Style for selected options in the multi-select box */
+select[multiple] option:checked {
+    background: var(--color-primary); 
+    color: #ffffff;
+}
+
+/* --- Dark Mode Override (CRITICAL FIX for visibility) --- */
+/* This ensures input fields adopt the dark mode colors */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) input,
+  :root:not(.light) select {
+    background-color: var(--color-surface); /* #1e293b */
+    color: var(--color-text); /* #f1f5f9 (light text) */
+    border-color: var(--color-border); /* #334155 */
+  }
+}
+
+html.dark input[type="text"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark select,
+html.dark textarea {
+    background-color: var(--color-surface); 
+    border-color: var(--color-border); 
+    color: var(--color-text); /* Ensures light text */
+}
+
+html.dark select option:checked {
+    background: linear-gradient(var(--color-primary), var(--color-primary)) !important;
+    background-color: var(--color-primary) !important;
+    color: white !important;
+}
+
+/* ==============================================
+=== HOME PAGE STYLES ===
+==============================================
+*/
+
+.home-page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  position: relative;
+  width: 100%;
+  background: var(--color-surface);
+}
+
+/* Navigation Header */
+.home-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: #1a1a2e;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+  padding: 1rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.nav-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: var(--color-primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.nav-brand:hover {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+.nav-center {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+
+.nav-link-simple {
+  color: #e0e7ff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: all 0.3s ease;
+}
+
+.nav-link-simple::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary-gradient);
+  transition: width 0.3s ease;
+}
+
+.nav-link-simple:hover {
+  color: white;
+}
+
+.nav-link-simple:hover::after {
+  width: 100%;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.home-container {
+  max-width: 100%;
+  width: 100%;
+  background: var(--color-surface);
+  border-radius: 0;
+  padding: 3rem 4rem;
+  box-shadow: none;
+  border: none;
+  position: relative;
+  margin: 5rem 0 0 0;
+  min-height: calc(100vh - 5rem);
+}
+
+/* Header Section */
+.home-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.home-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.home-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: var(--color-primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.home-subtitle {
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Features Section */
+.home-features {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-surface-darker);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  transition: all 0.2s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.feature-icon {
+  font-weight: 700;
+  color: var(--color-success);
+  font-size: 1.25rem;
+}
+
+/* Cards Section */
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.access-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.access-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-primary-gradient);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.access-card:hover::before {
+  transform: scaleX(1);
+}
+
+.access-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-primary);
+}
+
+.card-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.75rem;
+}
+
+.card-description {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.card-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+  text-align: left;
+}
+
+.card-features li {
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.card-features li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.card-button {
+  display: inline-block;
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: var(--color-primary-gradient);
+  color: white;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.primary-button:hover {
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+  transform: translateY(-2px);
+}
+
+.secondary-button {
+  background: white;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.secondary-button:hover {
+  background: var(--color-primary);
+  color: white;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.home-footer {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+  margin-top: 2rem;
+}
+
+.home-footer p {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .home-nav {
+    padding: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .nav-brand {
+    font-size: 1.1rem;
+  }
+  
+  .nav-center {
+    gap: 1.5rem;
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+  
+  .nav-link-simple {
+    font-size: 0.9rem;
+  }
+  
+  .nav-right {
+    margin-left: auto;
+  }
+  
+  .home-title {
+    font-size: 2rem;
+  }
+  
+  .home-subtitle {
+    font-size: 1rem;
+  }
+  
+  .home-features {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .home-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .home-container {
+    padding: 2rem 1.5rem;
+    margin: 5rem 0 0 0;
+  }
+}
+
+/* Dark Mode Support for Navigation - Keep dark always */
+@media (prefers-color-scheme: dark) {
+  .home-nav {
+    background: #1a1a2e;
+    border-bottom-color: rgba(99, 102, 241, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+}
+
+html.dark .home-nav {
+  background: #1a1a2e;
+  border-bottom-color: rgba(99, 102, 241, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+html.light .home-nav {
+  background: #1a1a2e;
+  border-bottom-color: rgba(99, 102, 241, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
